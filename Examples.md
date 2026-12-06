@@ -15,7 +15,7 @@ the usage lines.
 #!/usr/bin/env ruby
 require 'help_parser'
 
-HELP = <<~HELP
+HELP = <<~'HELP'
   Usage:
     catalog [:options+] [<title>]
     catalog [:options+] <titles=WORD>+
@@ -34,6 +34,7 @@ HELP
 
 HelpParser.integer(:limit)
 OPTIONS = HelpParser['2.0.0', HELP]
+puts OPTIONS.to_h.inspect
 ```
 
 ```console
@@ -65,7 +66,7 @@ A program with clumps. Save it as
 #!/usr/bin/env ruby
 require 'help_parser'
 
-HELP = <<~HELP
+HELP = <<~'HELP'
   Usage:
     oven :options+
   Options:
@@ -85,6 +86,7 @@ HELP = <<~HELP
 HELP
 
 OPTIONS = HelpParser['1.0.0', HELP]
+puts OPTIONS.to_h.inspect
 ```
 
 ```console

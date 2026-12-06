@@ -65,17 +65,20 @@ remap them on method access:
 HelpParser.integer(:limit)
 HelpParser.float(:ratio)
 HelpParser.rational(:share)
+HelpParser.map(:mode, map: :to_sym)
 HelpParser.split(:titles, sep: ',', map: :to_i)
 HelpParser.csv(:names)
 ```
 
 `integer`, `float`, and `rational` map
 through `to_i`, `to_f`, and `to_r`.
-`split` splits each string on the
-separator and maps the parts, and
-`csv` is `split` on `,`, stripping
-each part. Array values, from a `+`
-variable, are mapped per element.
+`map` applies any converter (`Symbol`
+or `Proc`, such as `:to_sym` or
+`->(s) { s.upcase }`). `split` splits
+each string on the separator and maps
+the parts, and `csv` is `split` on `,`,
+stripping each part. Array values, from
+a `+` variable, are mapped per element.
 
 For example, after `catalog --limit=5`,
 `OPTIONS.limit` is the integer `5`,

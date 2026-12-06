@@ -2,7 +2,8 @@
 
 The help text is the specification.
 It is made of sections, each headed by
-a word ending in a colon, such as
+a capitalized word of at least two
+characters ending in a colon, such as
 `Usage:` or `Options:`, with indented
 lines under it. A line at column 0 that
 is not a section header is a note, and
@@ -35,7 +36,8 @@ validated. See
 
 Each option line is indented and holds
 one flag definition, with an optional
-comment after a tab:
+comment after a real tab character
+(shown as `\t` below):
 
 ```text
 Options:
@@ -47,11 +49,16 @@ Options:
   --limit=NUMBER 10 \t Typed and defaulted
 ```
 
-The forms are:
+The forms are (commas between parts are
+optional, e.g. `-v, --version`):
 
 - `-s` — a short flag, one letter.
 - `--long` — a long flag, one word.
+- `--long default` — a long flag with a
+  default when given bare.
 - `-s --long` — short and long synonyms.
+- `-s --long default` — short/long
+  synonyms with an untyped default.
 - `--long=TYPE` — a typed long flag.
 - `--long=TYPE default` — typed, with
   a default for when the flag is given
@@ -64,12 +71,15 @@ The forms are:
   without one. The default makes `-a`
   useful, expanding to the default value.
 
-Long flag names are single words.
-Method access is the reason: flags
-become methods, and Ruby method names
-do not allow `-`. Hash access still
-works for any key, as in
-`OPTIONS['no-color']`.
+Long flag names in option sections are
+single words (`\w+`). Method access is
+the reason: flags become methods, and
+Ruby method names do not allow `-`.
+Validation rejects hyphenated flags in
+`Options:`, though hash access still
+works (e.g. `OPTIONS['no-color']`) when
+parsing without a `Usage:` section or
+validation.
 
 A valued long flag takes its value
 with `=`, as in `--limit=5`. A space

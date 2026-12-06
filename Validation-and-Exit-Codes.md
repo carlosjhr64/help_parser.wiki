@@ -52,18 +52,11 @@ exit 78, with the error on stderr.
 
 | Code | Meaning |
 | --- | --- |
-| 0 | Version or help printed, or a
-  successful run. |
+| 0 | Version or help printed, or a successful run. |
 | 1 | A generic parser exception. |
-| 64 | Usage error: the command line does
-  not match usage, a flag is
-  unrecognized or redundant, a typed
-  value does not match, or a clump
-  is violated. |
-| 70 | Software error: an internal error
-  that should not happen. |
-| 78 | Help error: the help text itself
-  is invalid. |
+| 64 | Usage error: bad usage, flag, type, or clump. |
+| 70 | Software error: internal error (should not happen). |
+| 78 | Help error: the help text itself is invalid. |
 
 Error messages go to stderr, in red
 when stderr is a terminal. Version and
